@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Task Master</title>
+<style>
+    table, th, td {
+        padding: 3px;
+        border: 1px solid black;
+        border-radius: 5px;
+        
+    }
+</style>
+{% endblock %}
+
+
+{% block body %}
+<div class="content">
+    <h1>Task Master</h1>
+
+    <table>
+        <tr class="tablle_row">
+            <th id="task_header">Task</th>
+            <th id="added_header">Added</th>
+            <th id="completion_header">Completed</th>
+            <th id="actions_header">Actions</th>
+        </tr>
+        <tbody>
+            {% for task in tasks%}
+                <tr class="task_row">
+                    <td>{{ task.content }}</td>
+                    <td>{{ task.date_created.date() }}</td>
+                    <td>
+                        <label class="container">
+                            <input type="checkbox" {% if task.completed %}checked{% endif %}>
+                            <span class="checkmark"></span>
+                        </label>
+                    </td>
+                    <td>
+                        <a href="/update/{{task.id}}">Update</a>
+                        <br>
+                        <a href="/delete/{{task.id}}">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <form action="/" method="POST">
+        <input type="text" name="content" id="content">
+        <input type="submit" value="Add Task">
+    </form>
+</div>
+{% endblock %}
